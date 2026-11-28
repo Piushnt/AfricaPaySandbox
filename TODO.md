@@ -9,9 +9,14 @@
 - [x] Préparer Dockerfile multi-cible, Compose avec API/web/PostgreSQL/Redis/Nginx TLS, exemples d’environnement de production et guide VPS. Compose exige les secrets JWT/compte/hash bcrypt et désactive le mode démo par défaut. Redis reste non consommé; aucun worker BullMQ n’est fourni.
 - [ ] Valider la stack Docker sur un moteur Docker et la déployer/tester sur un VPS (Docker indisponible dans le sandbox et aucun VPS connecté).
 
+## Itération UI — Skeuo Dashboard (variante B)
+
+- [x] Appliquer la variante fintech Skeuo Dashboard sans la mélanger aux variantes A/C : fond beige `#E6DDD3`, cartes `#EFE8DF` à double ombre douce, barre/rail brun foncé, vert `#2E9E7A` pour les actions et confirmations, saumon pour les états négatifs, rayons généreux, navigation par pilules et dock flottant inférieur.
+- [x] Préserver les routes Next.js, la connexion JWT, les interactions, le simulateur des 11 scénarios et les badges indiquant que tous les paiements sont fictifs; ne pas ajouter de dépendance de design si le CSS existant suffit.
+
 ## Console développeur et navigation responsive
 
-- [ ] Construire une interface moderne, soignée et responsive (desktop, tablette, mobile), orientée développeurs, avec dark mode principal, typographie lisible, hiérarchie et espacements cohérents, tableaux filtrables, graphiques pertinents, animations discrètes, chargements soignés et retours d’état précis.
+- [ ] Construire une interface moderne, soignée et responsive (desktop, tablette, mobile), orientée développeurs, avec le mode clair beige de la variante Skeuo comme direction principale, typographie lisible, hiérarchie et espacements cohérents, tableaux filtrables, graphiques pertinents, animations discrètes, chargements soignés et retours d’état précis.
 - [ ] Donner accès aux projets, clés API, fournisseurs actifs, transactions, événements, webhooks, console de test, simulateur virtuel, documentation interactive et vues d’administration prévues.
 - [ ] Utiliser une identité originale inspirée des standards ergonomiques de plateformes développeurs, sans copier leur identité visuelle; afficher clairement que tous les flux sont simulés.
 

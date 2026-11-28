@@ -16,6 +16,7 @@ Les états qualifient le code, pas sa capacité à traiter des paiements réels 
 | 5 | Persistance multi-tenant | Prisma connecté au moteur de paiement, comptes/organisations/projets, clés API et outbox durable. | prévu |
 | 6 | Webhooks & worker asynchrone | HMAC-SHA256, historique et rejeu, BullMQ worker, protection SSRF. | prévu — Redis peut être provisionné, worker non livré |
 | 7 | VPS & opérations | PostgreSQL opérationnel, migrations, sauvegardes/restauration, déploiement VPS et vérification TLS. | préparé — fichiers Docker/Compose/Nginx; non déployé |
+| 8 · 2026-11-28 | Refonte fintech Skeuo Dashboard | Variante B appliquée au shell et aux pages existantes : rail d’icônes, barre sombre de commande, dock flottant, surfaces beige à double ombre, états de simulation lisibles; routes, API, scénarios et connexion conservés. | dev — interface seulement; paiements toujours simulés |
 
 Ajouter une ligne datée par lot futur en conservant le nom, les travaux vérifiés et l’état réel; ne pas qualifier une simulation ou un déploiement préparatoire de production.
 

@@ -16,7 +16,7 @@ Le service Redis managé n’est pas activé dans ce plan. Dans Manus, la livrai
 
 Monolithe modulaire en dépôt unique, avec interface Next.js sur le port géré et API NestJS sous `/v1`. Les appels navigateur utilisent des chemins relatifs et sont relayés par le serveur web vers l’API; les deux processus sont lancés par une seule commande de développement conforme à la plateforme. Le Compose VPS préparé contient `web`, `api`, `postgres`, `redis` et le reverse proxy HTTPS. Le conteneur `worker` BullMQ est reporté jusqu’à la livraison effective du worker; il ne doit pas être déclaré avec une entrée absente.
 
-- `apps/web` : Next.js, React, TypeScript, Tailwind CSS, expérience développeur, dashboard, pages projets/transactions/webhooks, console de test et simulateur de téléphone/USSD.
+- `apps/web` : Next.js, React, TypeScript et CSS global, expérience développeur, dashboard, pages projets/transactions/webhooks, console de test et simulateur de téléphone/USSD.
 - `apps/api` : NestJS, API REST `/v1`, modules auth, organisations, projets, clés, fournisseurs, paiements, remboursements, simulations, webhooks, audit et documentation.
 - `packages/shared` et `packages/api-contracts` : modèles, validations et erreurs partagés; états et transitions de paiement centralisés.
 - `packages/sdk-typescript` : SDK initial pour appels API et idempotence.
@@ -27,19 +27,19 @@ Le traitement de paiement est exclusivement simulé. L’idempotence est persist
 
 ## Design et direction artistique
 
-Styles candidats (probabilités de queue, toutes inférieures à 0,10) : « Terminal éditorial noir et laiton » (0,06), « Laboratoire néon cobalt » (0,04), « Instrumentation sahélienne, charbon et jade » (0,08). Choix : **Instrumentation sahélienne, charbon et jade**.
+Direction choisie : **Skeuo Dashboard — variante fintech B**, appliquée seule (sans mélange avec Warm Sage ou Vertix). La structure Next.js/NestJS, les appels API, l’authentification et les scénarios ne changent pas.
 
-- **Mouvement :** console d’observabilité contemporaine, dense mais calme, orientée développeurs.
-- **Principes :** états immédiatement lisibles; hiérarchie typographique nette; actions de test visibles; données simulées toujours identifiées.
-- **Couleurs :** charbon profond pour réduire la fatigue, jade comme accent distinctif de validation, ambre pour l’attente, rouge réservé aux erreurs; le code couleur ne suggère jamais un transfert réel.
-- **Mise en page :** navigation latérale stable et espace principal orienté tâches, avec rail contextuel d’environnement Sandbox; vues détaillées en panneaux latéraux plutôt qu’en modales empilées.
-- **Motifs :** marqueur permanent « SIMULATION », lignes d’événements horodatées et anneaux de progression transactionnelle.
-- **Interaction et animation :** transitions d’état immédiates, animations courtes et discrètes; états de chargement explicites; aucune animation décorative qui masque le statut.
-- **Typographie :** sans-serif lisible pour l’interface, police monospace réservée aux identifiants, payloads et exemples de code.
-- **Essence de marque :** « Le terrain d’essai des paiements numériques africains, sans argent réel. » Traits : fiable, pédagogique, précis.
-- **Voix :** concise et technique. Exemples : « Envoyez un paiement de test »; « Cet événement est simulé; aucun fonds n’a été déplacé. »
-- **Wordmark :** nom en capitales accompagné d’un pictogramme de boucle transactionnelle formée de trois segments, sans symbole bancaire.
-- **Couleur signature :** jade soutenu, réservé aux actions primaires et aux états confirmés.
+- **Mouvement :** dashboard fintech skeuomorphique doux, tactile et premium, adapté à une console de test technique plutôt qu’à une banque réelle.
+- **Principes :** surfaces et boutons visuellement pressables; grande lisibilité des chiffres et états; statuts Sandbox visibles; les métriques décrivent des simulations et jamais un solde financier.
+- **Couleurs :** fond beige `#E6DDD3`, cartes `#EFE8DF` en double ombre (lumière en haut à gauche et ombre douce en bas à droite), rail et barre supérieure brun foncé `#3E322D` à `#2B2321`. Le vert `#2E9E7A` domine les actions et confirmations; le saumon `#D9604C` reste réservé aux échecs/annulations et l’ambre aux états en attente. Ces couleurs ne décrivent que des résultats fictifs.
+- **Mise en page :** shell avec barre supérieure sombre en pilule, rail vertical étroit à icônes et dock flottant inférieur en pilule; le dock relie les vraies routes Accueil, Activité, Simuler et API. Les cartes et tables existantes occupent un espace central responsive.
+- **Motifs :** surfaces beige à double ombre, capsules de statut « MODE SANDBOX / TEST », et pictogramme de boucle de paiement en trois segments; une carte vert profond met en avant le démarrage d’intégration sans suggérer de fonds réels.
+- **Interaction et animation :** relief léger au survol, accent de sélection clair et transitions souples de moins de 250 ms; focus clavier visible, réduction des animations respectée; aucun mouvement ne masque un état de paiement.
+- **Typographie :** Fraunces pour les titres et grands nombres, DM Sans pour l’interface, DM Mono pour références, statuts techniques et code. Les polices de repli restent système si la fonte distante ne charge pas.
+- **Essence de marque :** « Le terrain tactile où les intégrateurs éprouvent les paiements numériques africains sans argent réel. » Traits : fiable, pédagogique, précis.
+- **Voix :** concise et rassurante, centrée sur le test. Exemples : « Lancer une simulation de paiement »; « Aucun fonds réel n’est collecté ou transféré. »
+- **Wordmark :** PAYMENT SANDBOX AFRICA en capitales, associé à une boucle transactionnelle abstraite à trois segments, sans symbole bancaire.
+- **Couleur signature :** vert `#2E9E7A`, réservé aux actions d’essai et aux états confirmés; couleurs d’erreur/attente maintenues uniquement pour distinguer leurs états.
 
 ## Limites assumées et mise en production
 
